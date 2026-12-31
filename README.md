@@ -1,5 +1,5 @@
 ---
-title: Conway's Reverse Game of Life 2020
+title: Conway's Reverse Game of Life (2D-CNN)
 emoji: 🧬
 colorFrom: blue
 colorTo: indigo
@@ -7,6 +7,17 @@ sdk: streamlit
 app_file: app.py
 pinned: false
 ---
+
+# Conway's Reverse Game of Life — 5-Layer 2D-CNN
+
+Interactive Streamlit application for **Conway's Reverse Game of Life 2020**, powered by a 5-layer 2D Convolutional Neural Network (`cnn_delta1.keras`).
+
+## Highlights
+- **Model:** 5-layer 2D-CNN (`cnn_delta1.keras`) hosted in this Space for reproducible inference.
+- **Submission Validation:** Verified `submission.csv` schema matching `sample_submission.csv` (`50,000` rows, `626` columns, `0` nulls, integer `0/1` values).
+- **Kaggle Status Note:** Notebook Version #4 completed (`Successful`), while platform competition evaluation/rerun returned `Failed`; validation proofs are documented in the repository.
+- **Source Code & Deployment:** Paired with GitHub (`mehmetbe-hash/conways-reverse-game-of-life-cnn`) and planned Streamlit Community Cloud deployment.
+
 
 # Conway's Reverse Game of Life 2020
 
