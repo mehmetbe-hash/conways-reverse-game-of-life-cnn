@@ -1,15 +1,28 @@
+from pathlib import Path
 import numpy as np
 import streamlit as st
 import tensorflow as tf
+from huggingface_hub import hf_hub_download
+
+SPACE_REPO_ID = "Memolarousse/conways-reverse-game-of-life-cnn"
+MODEL_FILENAME = "cnn_delta1.keras"
 
 st.set_page_config(page_title="Reverse Game of Life - CNN", layout="wide")
 st.title("Conway's Reverse Game of Life (delta = 1)")
-st.caption("25x25 başlangıç durumu tahmini — cnn_delta1.keras")
+st.caption("25x25 başlangıç durumu tahmini – cnn_delta1.keras (Hugging Face Space)")
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Model Hugging Face Space'ten indiriliyor...")
 def load_model():
-    return tf.keras.models.load_model("cnn_delta1.keras")
+    local_path = Path(MODEL_FILENAME)
+    if not local_path.exists():
+        downloaded_path = hf_hub_download(
+            repo_id=SPACE_REPO_ID,
+            filename=MODEL_FILENAME,
+            repo_type="space",
+        )
+        local_path = Path(downloaded_path)
+    return tf.keras.models.load_model(local_path, compile=False)
 
 
 model = load_model()
